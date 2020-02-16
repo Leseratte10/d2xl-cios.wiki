@@ -6,13 +6,20 @@ If you are interested in compiling devkitARM yourself, you can take a look at my
 
 If you are just interested in compiling the d2xl-cIOS, there is a Dockerfile in this repository that can do exactly that (while downloading a precompiled version of devkitARM from my server). 
 
-Steps to compile (for Linux; Windows hasn't been tested): 
+## Compiling on Linux
 
 1. If you haven't already, install Docker (for example, using `apt install docker`)
 1. Checkout the repo and open a terminal in the repository folder
 1. Create the docker container using `sudo docker image build -t cios .` (`cios` can be any container name you want)<br/>After that is finished, you have a container named "cios" which is capable of compiling the d2xl-cIOS.
 1. Compile the cIOS using `docker run -v $(pwd):/docker-mountpoint -it cios`
 1. The resulting cIOS binaries should be in the folder `build` (ciosmaps.xml and a d2xl-* subfolder)
+
+## Compiling on Windows 7 / 8 / 8.1
+
+1. Make sure that Virtualization is enabled in your BIOS (if you ever used a Virtual Machine, it probably is)
+1. Download and install Docker Toolbox (pick the newest version [from here](https://github.com/docker/toolbox/releases))<br/>During the installation, select all the additional components and setup tasks.
+1. Open the "Docker Quickstart Terminal" icon on your Desktop. It will configure some stuff, then you should see a mingw64 prompt (like `yourname@computername MINGW64 /c/Program Files/Docker Toolbox`)
+1. TODO (this tutorial is still incomplete)
 
 You can now copy the contents of the build folder to the d2x-cios-installer folder and install the cIOS. 
 cIOS created using this method will always have a version number of v999, with the description containing the git commit ID. 
