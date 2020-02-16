@@ -1,0 +1,18 @@
+Compiling the d2xl-cIOS is a pretty complicated task. It requires devkitARM r32, which (as far as I know) can only be compiled and run on Debian Squeeze or older (which is pretty old). 
+
+Thus, I'd recommend to use a Docker container with Debian Squeeze to compile the cIOS, instead of trying to compile on your host machine. 
+
+If you are interested in compiling devkitARM yourself, you can take a look at my [compile-devkitARM-r32](https://github.com/Leseratte10/compile-devkitARM-r32) repository, which contains the Dockerfile and code to compile devkitARM r32. 
+
+If you are just interested in compiling the d2xl-cIOS, there is a Dockerfile in this repository that can do exactly that (while downloading a precompiled version of devkitARM from my server). 
+
+Steps to compile (for Linux; Windows hasn't been tested): 
+
+1. If you haven't already, install Docker (for example, using `apt install docker`)
+1. Checkout the repo and open a terminal in the repository folder
+1. Create the docker container using `sudo docker image build -t cios .` (`cios` can be any container name you want)<br/>After that is finished, you have a container named "cios" which contains the compiled cIOS binaries
+1. Compile the cIOS using `docker run -v $(pwd):/docker-mountpoint -it cios`
+1. The resulting cIOS binaries should be in the folder `build` (ciosmaps.xml and a d2xl-* subfolder)
+
+You can now copy the contents of the build folder to the d2x-cios-installer folder and install the cIOS. 
+cIOS created using this method will always have a version number of v999, with the description containing the git commit ID. 
