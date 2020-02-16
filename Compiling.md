@@ -13,6 +13,7 @@ If you are just interested in compiling the d2xl-cIOS, there is a Dockerfile in 
 1. Create the docker container using `sudo docker image build -t cios .` (`cios` can be any container name you want)<br/>After that is finished, you have a container named "cios" which is capable of compiling the d2xl-cIOS.
 1. Compile the cIOS using `docker run -v $(pwd):/docker-mountpoint -it cios`
 1. The resulting cIOS binaries should be in the folder `build` (ciosmaps.xml and a d2xl-* subfolder)
+1. To recompile again after making changes to the source code, repeat steps 3. and 4. - repeating only step 4 will result in compiling the old version again.
 
 ## Compiling on Windows 7 / 8 / 8.1
 
