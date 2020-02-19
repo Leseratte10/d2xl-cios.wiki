@@ -1,6 +1,4 @@
-Compiling the d2xl-cIOS is a pretty complicated task. It requires devkitARM r32, which (as far as I know) can only be compiled and run on Debian Squeeze or older (which is pretty old). 
-
-Thus, I'd recommend to use a Docker container with Debian Squeeze to compile the cIOS, instead of trying to compile on your host machine. 
+Compiling the d2xl-cIOS requires devkitARM r32, which is pretty old. I did compile devkitARM r32 for a couple newer linux distributions (Debian Buster and Ubuntu Focal), which can be downloaded [here](https://github.com/Leseratte10/compile-devkitARM-r32/releases), but instead of directly installing that on your machine, I'd recommend to use a Docker container to compile the cIOS, that way you don't have to install an ancient build of devkitARM, and the compiling is more likely to work. 
 
 If you are interested in compiling devkitARM yourself, you can take a look at my [compile-devkitARM-r32](https://github.com/Leseratte10/compile-devkitARM-r32) repository, which contains the Dockerfile and code to compile devkitARM r32. 
 
